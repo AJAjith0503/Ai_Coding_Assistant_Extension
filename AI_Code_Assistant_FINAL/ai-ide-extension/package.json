@@ -1,0 +1,82 @@
+{
+  "name": "helix",
+  "displayName": "Helix",
+  "description": "Helix — Autonomous multi-agent coding engine powered by local LLM (Ollama). Plan, code, test, debug — 100% offline.",
+  "version": "1.0.0",
+  "icon": "images/helix-logo.png",
+  "publisher": "your-publisher",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:ai.ask",
+    "onCommand:ai.runAgent",
+    "onCommand:ai.start",
+    "onView:aiChatView"
+  ],
+  "main": "./out/extension.js",
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "build:webview": "esbuild webview/main.tsx --bundle --outfile=webview/dist/main.js --format=esm"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@types/vscode": "^1.80.0",
+    "esbuild": "^0.28.0",
+    "typescript": "^5.5.0",
+    "vscode": "^1.1.37"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "ai.ask",
+        "title": "Helix: Ask"
+      },
+      {
+        "command": "ai.runAgent",
+        "title": "Helix: Run Agent"
+      },
+      {
+        "command": "ai.start",
+        "title": "Helix: Open Chat Panel"
+      }
+    ],
+    "viewsContainers": {
+      "secondarySidebar": [
+        {
+          "id": "ai-ide",
+          "title": "Helix",
+          "icon": "images/helix-logo.png"
+        }
+      ]
+    },
+    "views": {
+      "ai-ide": [
+        {
+          "type": "webview",
+          "id": "aiChatViewRight",
+          "name": "Helix Agent"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "ai.ask",
+        "key": "ctrl+r",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5"
+  }
+}

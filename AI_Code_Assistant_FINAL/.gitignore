@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+backend/.env
+*.egg-info/
+node_modules/
+dist/
+build/
+output/
+vector_store/
+.next/
+coverage/
+.pytest_cache/

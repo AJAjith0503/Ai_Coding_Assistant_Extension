@@ -1,0 +1,16 @@
+# Best Practices: Node.js Authentication with JWT
+
+1. Use `bcrypt` for password hashing with a salt round of at least 10.
+2. Always store JWT secrets in environment variables (`process.env.JWT_SECRET`).
+3. Set an expiration time for tokens (e.g., `expiresIn: '1h'`).
+4. Implement refresh tokens for better UX and security.
+5. Use `express-validator` to sanitize user inputs.
+6. Use HTTP-only cookies to store tokens on the frontend to prevent XSS.
+
+# Best Practices: Scalable React Apps
+
+1. Use Functional Components and Hooks.
+2. Implement Lazy Loading for routes.
+3. Use a clear folder structure: components, hooks, services, contexts.
+4. Avoid prop drilling by using Context API or Zustand.
+5. Use TailwindCSS for consistent responsive design.
